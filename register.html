@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4 card p-4 shadow">
+        <h3 class="text-center mb-3">Registrace</h3>
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Jméno a Příjmení</label>
+                <input type="text" name="jmeno" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Heslo</label>
+                <input type="password" name="heslo" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Zvolit roli (Pro účely testování)</label>
+                <select name="role" class="form-select">
+                    <option value="zakaznik">Zákazník (Jen rezervuje)</option>
+                    <option value="admin">Administrátor (Schvaluje a vidí vše)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Zaregistrovat se</button>
+        </form>
+        <p class="mt-3 text-center">Už máš účet? <a href="{{ url_for('login') }}">Přihlas se</a></p>
+    </div>
+</div>
+{% endblock %}

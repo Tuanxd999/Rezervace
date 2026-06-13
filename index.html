@@ -1,0 +1,110 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row">
+    <!-- Levý sloupec: Nová rezervace -->
+    <div class="col-md-5 mb-4">
+        <div class="card p-4 shadow">
+            <h4>Nová Rezervace Hřiště</h4>
+            <hr>
+            <form action="{{ url_for('rezervovat') }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Vyberte hřiště</label>
+                    <select name="hriste_id" class="form-select">
+                        {% for hriste in hriste_seznam %}
+                            <option value="{{ hriste.id }}">{{ hriste.nazev }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Datum</label>
+                    <input type="date" name="datum" class="form-control" required min="2026-01-01">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Časový slot</label>
+                    <select name="cas" class="form-select">
+                        {% for cas in casy %}
+                            <option value="{{ cas }}">{{ cas }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Odeslat ke schválení</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pravý sloupec: Přehled obsazenosti (Co je zabrané) -->
+    <div class="col-md-7 mb-4">
+        <div class="card p-4 shadow">
+            <h4>Aktuálně zabrané / rezervované termíny</h4>
+            <p class="text-muted small">Zde vidíte, která místa a časy už někdo zarezervoval.</p>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Hřiště</th>
+                        <th>Datum</th>
+                        <th>Čas</th>
+                        <th>Stav</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rez in vsechny_rezervace %}
+                    <tr>
+                        <td>{{ rez.hriste.nazev }}</td>
+                        <td>{{ rez.datum }}</td>
+                        <td>{{ rez.cas }}</td>
+                        <td>
+                            {% if rez.stav == 'Schváleno' %}
+                                <span class="badge bg-success">Zabráno (Schváleno)</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Čeká na schválení</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">Zatím žádné rezervace. Všechny časy jsou volné!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Moje Rezervace (Dole) -->
+<div class="row mt-2">
+    <div class="col-12">
+        <div class="card p-4 shadow">
+            <h4>Moje odeslané rezervace</h4>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hřiště</th>
+                        <th>Datum</th>
+                        <th>Čas</th>
+                        <th>Stav rezervace</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rez in moje_rezervace %}
+                    <tr>
+                        <td>{{ rez.id }}</td>
+                        <td>{{ rez.hriste.nazev }}</td>
+                        <td>{{ rez.datum }}</td>
+                        <td>{{ rez.cas }}</td>
+                        <td>
+                            {% if rez.stav == 'Schváleno' %}
+                                <span class="text-success-emphasis fw-bold">✓ Schváleno správcem</span>
+                            {% else %}
+                                <span class="text-warning-emphasis italic">⏳ Čeká na potvrzení</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
